@@ -1,201 +1,119 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" href="/assets/img/icons8-person-32.png" type="image/x-icon">
-    <title>JOUADER - Compteurs Asynchrones</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f6f9;
-            color: #2c3e50;
-        }
-
-        header {
-            background: linear-gradient(to right, #004080, #0066cc);
-            color: white;
-            text-align: center;
-            padding: 3rem 1rem;
-            position: relative;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        header::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('https://www.transparenttextures.com/patterns/cubes.png');
-            opacity: 0.08;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 2.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        header p {
-            margin-top: 1rem;
-            font-size: 1.2rem;
-            font-weight: 300;
-            z-index: 1;
-            position: relative;
-        }
-
-        main {
-            max-width: 960px;
-            margin: auto;
-            padding: 2rem 1rem;
-        }
-
-        section {
-            background: white;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        h2 {
-            color: #003366;
-            margin-bottom: 1rem;
-        }
-
-        h3 {
-            color: #00509e;
-            margin-top: 2rem;
-        }
-
-        ul {
-            padding-left: 1.5rem;
-            line-height: 1.6;
-        }
-
-        p {
-            line-height: 1.6;
-            margin-top: 1rem;
-        }
-
-        img,
-        video {
-            display: block;
-            max-width: 100%;
-            margin: 1.5rem auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        video {
-            max-height: 480px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            background-color: #e9f1f9;
-            color: #555;
-            font-size: 0.9rem;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="hsl(200, 90%, 55%)" />
+  <link rel="shortcut icon" href="../assets/img/icons8-person-32.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="project.css" />
+  <title>JOUADER — Compteurs asynchrones</title>
 </head>
+<body class="project-page">
+  <header class="project-hero">
+    <button class="change-theme project-theme-button" id="theme-button" type="button" aria-label="Changer de thème" title="Changer de thème">
+      <i class="ri-moon-line" aria-hidden="true"></i>
+    </button>
+    <a class="project-back" href="../index.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Retour au portfolio</a>
+    <div class="project-hero__content">
+      <span class="project-eyebrow">PROJET ÉLECTRONIQUE</span>
+      <h1>Compteurs asynchrones</h1>
+      <p>Étude, conception et mise en œuvre d’un compteur numérique</p>
+      <a class="button project-hero__button" href="#presentation">Découvrir le projet <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+    </div>
+  </header>
 
-<body>
+  <main class="project-main container">
+    <section class="project-section" id="presentation">
+      <div class="project-section__heading">
+        <span class="project-section__number">01</span>
+        <div>
+          <span class="project-section__eyebrow">APERÇU</span>
+          <h2>Présentation du projet</h2>
+        </div>
+      </div>
+      <p>Ce projet consiste à concevoir un <strong>compteur asynchrone</strong> à l’aide de circuits logiques de base. Un compteur asynchrone est un circuit séquentiel qui compte des impulsions sans que tous ses éléments internes soient synchronisés par la même horloge.</p>
+      <p>L’objectif est de comprendre son fonctionnement, de le réaliser progressivement, et d’ajouter des extensions comme l’affichage numérique et la signalisation.</p>
 
-    <header>
-        <h1>Compteurs Asynchrones</h1>
-        <p>Étude, Conception et Mise en œuvre d’un compteur numérique</p>
-    </header>
+      <h3><i class="ri-tools-line" aria-hidden="true"></i> Matériel utilisé</h3>
+      <ul class="project-materials">
+        <li>Bascules JK (CI 7476)</li>
+        <li>Décodeur BCD vers 7 segments (CI 7447)</li>
+        <li>Afficheur 7 segments (anode commune)</li>
+        <li>Boutons poussoirs</li>
+        <li>Horloge (manuelle ou Arduino)</li>
+        <li>Potentiomètre (contrôle de fréquence)</li>
+        <li>Portes logiques, dont NAND avec transistors</li>
+        <li>Résistances et câblage</li>
+      </ul>
+      <figure class="project-figure">
+        <img src="assets/images/img.png" alt="Schéma global du compteur asynchrone" loading="lazy" />
+        <figcaption>Schéma global du compteur asynchrone</figcaption>
+      </figure>
+    </section>
 
-    <main>
+    <section class="project-section" id="realisation">
+      <div class="project-section__heading">
+        <span class="project-section__number">02</span>
+        <div>
+          <span class="project-section__eyebrow">DÉVELOPPEMENT</span>
+          <h2>Étapes de réalisation</h2>
+        </div>
+      </div>
 
-        <section>
-            <h2>Présentation du Projet</h2>
-            <p>
-    Ce projet avait pour objectif de concevoir un <strong>compteur asynchrone modulo 10</strong>, capable de compter de 0 à 9, en utilisant des circuits logiques de base.
-    Un compteur asynchrone est un circuit séquentiel dans lequel les bascules ne sont pas déclenchées simultanément par la même horloge, ce qui peut entraîner un léger décalage dans les transitions d'état.
-</p>
-<p>
-    Le projet visait à comprendre le fonctionnement de ce type de compteur, à le réaliser progressivement, et à intégrer un <strong>afficheur 7 segments</strong> pour visualiser les états comptés.
-</p>
+      <article class="project-step">
+        <div class="project-step__heading"><span>01</span><h3>Test de l’afficheur 7 segments</h3></div>
+        <p>Dans un premier temps, les chiffres de 0 à 9 ont été simulés manuellement à l’aide de 4 boutons poussoirs reliés à un décodeur BCD (7447), qui contrôle un afficheur 7 segments.</p>
+        <div class="project-media-grid">
+          <figure class="project-figure"><video autoplay muted loop playsinline controls><source src="assets/videos/IMG_7225.MOV" type="video/mp4" />Votre navigateur ne prend pas en charge la lecture de cette vidéo.</video><figcaption>Test de l’afficheur en fonctionnement</figcaption></figure>
+          <figure class="project-figure"><img src="assets/images/img1.jpg" alt="Afficheur 7 segments en phase de test" loading="lazy" /><figcaption>Montage de test de l’afficheur</figcaption></figure>
+        </div>
+      </article>
 
-            <h3>Matériel utilisé :</h3>
-            <ul>
-                <li>Bascules JK (CI 7476)</li>
-                <li>Décodeur BCD vers 7 segments (CI 7447)</li>
-                <li>Afficheur 7 segments (anode commune)</li>
-                <li>Boutons poussoirs</li>
-                <li>Horloge (manuelle ou Arduino)</li>
-                <li>Potentiomètre (contrôle de fréquence)</li>
-                <li>Portes logiques (dont NAND avec transistors)</li>
-                <li>Résistances et câblage</li>
-            </ul>
-            <h3>Schéma du compteur :</h3>
-            <img src="assets/images/img.png" alt="Schéma global du compteur asynchrone">
-        </section>
+      <article class="project-step">
+        <div class="project-step__heading"><span>02</span><h3>Réalisation d’un compteur modulo 8</h3></div>
+        <p>Ensuite, un compteur modulo 8 (0 à 7) a été réalisé à l’aide de 3 bascules JK du circuit 7476. Un bouton permet d’incrémenter la valeur. Par la suite, un Arduino a été utilisé comme générateur d’horloge, avec un potentiomètre pour régler la vitesse du comptage.</p>
+        <div class="project-media-grid">
+          <figure class="project-figure"><img src="assets/images/img4.jpg" alt="Montage du compteur modulo 8" loading="lazy" /><figcaption>Montage du compteur modulo 8</figcaption></figure>
+          <figure class="project-figure"><video autoplay muted loop playsinline controls><source src="assets/videos/IMG_7249.MOV" type="video/mp4" />Votre navigateur ne prend pas en charge la lecture de cette vidéo.</video><figcaption>Comptage piloté par une horloge réglable</figcaption></figure>
+        </div>
+      </article>
 
-        <section>
-            <h2>Étapes de Réalisation</h2>
+      <article class="project-step">
+        <div class="project-step__heading"><span>03</span><h3>Compteur limité à 10 (0 à 9)</h3></div>
+        <p>Pour limiter le comptage à 10 (de 0 à 9), une porte NAND a été ajoutée pour détecter l’état 10 (en binaire) et réinitialiser automatiquement le compteur. Cette porte a été construite manuellement à l’aide de transistors.</p>
+        <figure class="project-figure project-figure--wide"><img src="assets/images/imh5.jpg" alt="Montage avec porte NAND pour limiter le comptage à 10" loading="lazy" /><figcaption>Détection de l’état de remise à zéro</figcaption></figure>
+      </article>
 
-            <h3>1. Test de l’Afficheur 7 segments</h3>
-            <p>
-                Dans un premier temps, les chiffres de 0 à 9 ont été simulés manuellement à l’aide de 4 boutons
-                poussoirs reliés à un décodeur BCD (7447),
-                qui contrôle un afficheur 7 segments.
-            </p>
-            <img src="assets/images/img1.jpg" alt="Afficheur 7 segments test">
-            <video autoplay muted loop playsinline>
-                <source src="assets/videos/IMG_7225.MOV" type="video/mp4" />
-            </video>
+      <article class="project-step">
+        <div class="project-step__heading"><span>04</span><h3>Intégration d’une signalisation (LED + buzzer)</h3></div>
+        <p>Enfin, une signalisation visuelle et sonore a été ajoutée : une LED s’allume brièvement et un buzzer émet un son à chaque changement de valeur. Cela permet une meilleure visibilité dans des environnements sans écran ou bruyants.</p>
+        <div class="project-media-grid">
+          <figure class="project-figure"><img src="assets/images/img6.jpg" alt="Montage final avec LED et buzzer" loading="lazy" /><figcaption>Signalisation visuelle et sonore</figcaption></figure>
+          <figure class="project-figure"><video controls playsinline><source src="assets/videos/IMG_7292.MOV" type="video/mp4" />Votre navigateur ne prend pas en charge la lecture de cette vidéo.</video><figcaption>Démonstration du montage final</figcaption></figure>
+        </div>
+      </article>
+    </section>
 
-            <h3>2. Réalisation d’un compteur Modulo 8</h3>
-            <p>
-                Ensuite, un compteur modulo 8 (0 à 7) a été réalisé à l’aide de 3 bascules JK du circuit 7476.
-                Un bouton permet d’incrémenter la valeur. Par la suite, un Arduino a été utilisé comme générateur
-                d’horloge,
-                avec un potentiomètre pour régler la vitesse du comptage.
-            </p>
-            <img src="assets/images/img4.jpg" alt="Montage compteur modulo 8">
-            <video autoplay muted loop playsinline>
-                <source src="assets/videos/IMG_7249.MOV" type="video/mp4" />
-            </video>
+    <div class="project-end-card">
+      <i class="ri-cpu-line" aria-hidden="true"></i>
+      <div><h2>Projet électronique</h2><p>Compteurs asynchrones — Mohammed JOUADER</p></div>
+      <a class="button button__small" href="../index.html" aria-label="Retour au portfolio"><i class="ri-arrow-left-line" aria-hidden="true"></i></a>
+    </div>
+  </main>
 
-            <h3>3. Compteur limité à 10 (Modulo 16 tronqué)</h3>
-            <p>
-                Le compteur, initialement configuré en modulo 8 (comptant de 0 à 7 avec trois bascules), a été étendu à modulo 16 par l’ajout d’une quatrième bascule, mais afin d’afficher uniquement les chiffres de 0 à 9 sur un afficheur 7 segments à un seul chiffre, le comptage a été volontairement limité à 10 en intégrant une porte logique NAND qui détecte l’état binaire 1010 (10 en décimal) et génère un signal de remise à zéro automatique, cette porte NAND ayant été réalisée manuellement à l’aide de transistors NPN.
-            </p>
-            <img src="assets/images/imh5.jpg" alt="Montage avec porte NAND pour limite à 10">
+  <footer class="project-footer container"><span>© 2025/05 — Réalisé par Mohammed JOUADER</span></footer>
 
-            <h3>4. Intégration de Signalisation (LED + Buzzer)</h3>
-            <p>
-                Enfin, une signalisation visuelle et sonore a été ajoutée : une LED s’allume brièvement et un buzzer
-                émet un son à chaque changement de valeur.
-                Cela permet une meilleure visibilité dans des environnements sans écran ou bruyants.
-            </p>
-            <img src="assets/images/img6.jpg" alt="Montage final avec LED et buzzer">
-            <video controls>
-                <source src="assets/videos/IMG_7292.MOV" type="video/mp4" />
-            </video>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2025/05 — Réalisé par Mohammed JOUADER </p>
-    </footer>
-
+  <script>
+    const themeButton = document.getElementById('theme-button');
+    const themeIcon = themeButton.querySelector('i');
+    themeButton.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+      const dark = document.body.classList.contains('dark-theme');
+      themeIcon.className = dark ? 'ri-sun-line' : 'ri-moon-line';
+      themeButton.setAttribute('aria-label', dark ? 'Activer le thème clair' : 'Activer le thème sombre');
+    });
+  </script>
 </body>
-
 </html>

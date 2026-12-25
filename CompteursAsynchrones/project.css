@@ -1,0 +1,67 @@
+/* Project-specific styling. The portfolio's styles.css supplies colors, typography, theme variables and buttons. */
+.project-page { min-height: 100vh; }
+.project-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.5rem 4.5rem;
+  color: var(--text-color);
+  text-align: center;
+  background: radial-gradient(ellipse at top, hsla(var(--hue), var(--sat), var(--lig), .16), transparent 62%);
+}
+.project-hero::before {
+  content: ""; position: absolute; width: 320px; height: 320px; border: 1px solid hsla(var(--hue), var(--sat), var(--lig), .18);
+  border-radius: 50%; top: -210px; left: calc(50% - 160px); box-shadow: 0 0 0 35px hsla(var(--hue), var(--sat), var(--lig), .035), 0 0 0 70px hsla(var(--hue), var(--sat), var(--lig), .025);
+  pointer-events: none;
+}
+.project-theme-button { top: 1.5rem; right: 1.5rem; z-index: 2; border: 0; background: transparent; }
+.project-back { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .4rem; color: var(--text-color); font-size: var(--small-font-size); transition: color .3s; }
+.project-back:hover { color: var(--first-color); }
+.project-hero__content { position: relative; z-index: 1; max-width: 760px; margin: 3rem auto 0; }
+.project-eyebrow, .project-section__eyebrow { display: inline-block; color: var(--first-color); font-size: var(--smaller-font-size); font-weight: 600; letter-spacing: .16em; }
+.project-hero h1 { max-width: 700px; margin: .8rem auto 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.12; letter-spacing: -.04em; }
+.project-hero p { max-width: 620px; margin: 1rem auto 0; color: var(--text-color); line-height: 1.7; }
+.project-hero__button { margin-top: 1.5rem; }
+.project-main { display: grid; gap: 1.5rem; }
+.project-section { min-width: 0; padding: clamp(1.25rem, 4vw, 2.25rem); margin: 0; border: 1px solid hsla(var(--hue), 12%, 50%, .1); border-radius: 1rem; background: var(--container-color); box-shadow: 0 12px 34px hsla(var(--hue), 30%, 20%, .055); }
+.project-section__heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.project-section__number { display: grid; flex: 0 0 3rem; width: 3rem; height: 3rem; place-items: center; border-radius: .85rem; color: var(--first-color); background: hsla(var(--hue), var(--sat), var(--lig), .12); font-size: var(--normal-font-size); font-weight: 600; }
+.project-section__heading h2 { margin-top: .25rem; margin-bottom: 0; color: var(--title-color); font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.project-section > p, .project-step > p { margin: .8rem 0; line-height: 1.8; }
+.project-section h3 { display: flex; align-items: center; gap: .5rem; margin: 1.75rem 0 .75rem; color: var(--title-color); font-size: var(--h3-font-size); }
+.project-section h3 i { color: var(--first-color); font-size: 1.25rem; }
+.project-materials { display: grid; grid-template-columns: 1fr; gap: .65rem; padding: 0; margin: 1rem 0 1.5rem; list-style: none; }
+.project-materials li { position: relative; padding: .7rem .85rem .7rem 2.2rem; border-radius: .65rem; background: var(--body-color); line-height: 1.5; }
+.project-materials li::before { content: "✓"; position: absolute; left: .85rem; color: var(--first-color); font-weight: 700; }
+.project-figure { min-width: 0; margin: 0; padding: .75rem; overflow: hidden; border: 1px solid hsla(var(--hue), 12%, 50%, .12); border-radius: .85rem; background: var(--body-color); }
+.project-figure img, .project-figure video { display: block; width: 100%; max-width: 100%; max-height: 480px; margin: 0 auto; object-fit: contain; border-radius: .55rem; box-shadow: none; }
+.project-figure figcaption { padding: .75rem .25rem .15rem; color: var(--text-color); text-align: center; font-size: var(--smaller-font-size); line-height: 1.5; }
+.project-step { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid hsla(var(--hue), 12%, 50%, .15); }
+.project-step__heading { display: flex; align-items: flex-start; gap: .8rem; }
+.project-step__heading > span { display: grid; flex: 0 0 2.2rem; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: .65rem; background: var(--first-color); color: white; font-size: var(--small-font-size); font-weight: 600; }
+.project-step__heading h3 { margin: .2rem 0 0; line-height: 1.45; }
+.project-media-grid { display: grid; gap: 1rem; margin-top: 1.2rem; }
+.project-figure--wide { margin-top: 1.2rem; }
+.project-end-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; border: 1px solid hsla(var(--hue), var(--sat), var(--lig), .18); border-radius: 1rem; background: hsla(var(--hue), var(--sat), var(--lig), .07); }
+.project-end-card > i { color: var(--first-color); font-size: 2rem; }
+.project-end-card h2 { margin: 0; font-size: var(--h3-font-size); }
+.project-end-card p { margin: .25rem 0 0; font-size: var(--small-font-size); }
+.project-end-card .button { flex: 0 0 auto; margin-left: auto; }
+.project-footer { padding-top: 1.5rem; padding-bottom: 1.5rem; color: var(--text-color-light); text-align: center; font-size: var(--smaller-font-size); }
+.dark-theme .project-section { border-color: hsla(var(--hue), 12%, 75%, .1); }
+.dark-theme .project-figure { border-color: hsla(var(--hue), 12%, 75%, .12); }
+@media (min-width: 576px) {
+  .project-hero { padding-top: 2.5rem; }
+  .project-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .project-materials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .project-hero { padding-bottom: 5rem; }
+  .project-hero__content { margin-top: 3.5rem; }
+  .project-main { gap: 2rem; }
+  .project-section { padding: 2.25rem; }
+}
+@media (max-width: 380px) {
+  .project-theme-button { right: .75rem; }
+  .project-back { margin-top: 2rem; }
+  .project-end-card { flex-wrap: wrap; }
+}
