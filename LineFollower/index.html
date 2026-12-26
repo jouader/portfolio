@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="hsl(200, 90%, 55%)">
+  <link rel="shortcut icon" href="../assets/img/icons8-person-32.png" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="project.css">
+  <title>JOUADER - Line Follower Robot</title>
+</head>
+<body class="project-page">
+  <header class="project-hero">
+    <button class="change-theme project-theme-button" id="theme-button" type="button" aria-label="Change theme"><i class="ri-moon-line" aria-hidden="true"></i></button>
+    <a class="project-back" href="../index.html"><i class="ri-arrow-left-line" aria-hidden="true"></i> Back to portfolio</a>
+    <div class="project-hero__content">
+      <span class="project-eyebrow">ROBOTICS PROJECT</span>
+      <h1>Line Follower Robot</h1>
+      <p>An autonomous mobile robot that detects and follows a line on its own</p>
+      <a class="button project-hero__button" href="#overview">Discover the project <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="project-main container">
+    <section class="project-section" id="overview">
+      <div class="project-section__heading">
+        <span class="project-section__number">01</span>
+        <div><span class="project-section__eyebrow">OVERVIEW</span><h2>About the project</h2></div>
+      </div>
+      <p>A <strong>line follower robot</strong> is an autonomous mobile robot that detects a line on the ground and steers itself to stay on it. Sensors read the contrast between the line and the floor, a controller decides how to correct the path, and the motors apply that correction.</p>
+      <p>This robot is built around an <strong>Arduino Nano</strong>. It reads 8 line sensors, corrects its path with a <strong>PID controller</strong> and shows its status on a small OLED screen.</p>
+      <figure class="project-figure project-figure--wide">
+          <!-- Replace the media-slot div with: <img src="assets/images/robot.jpg" alt="The finished robot" loading="lazy"> -->
+           <div class="project-video">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/videos/robot.mp4"
+                type="video/mp4">
+            </video>
+          </div>
+          <!--<div class="media-slot"><i class="ri-image-add-line" aria-hidden="true"></i><span>assets/images/robot.jpg</span></div> -->
+          <figcaption>The finished robot</figcaption>
+        </figure>
+    </section>
+
+    <section class="project-section" id="hardware">
+      <div class="project-section__heading">
+        <span class="project-section__number">02</span>
+        <div><span class="project-section__eyebrow">HARDWARE</span><h2>Components</h2></div>
+      </div>
+      <ul class="project-materials">
+        <li><strong>Controller:</strong> Arduino Nano (ATmega328P)</li>
+        <li><strong>Line sensors:</strong> 8 digital sensors in a row</li>
+        <li><strong>Motor driver:</strong> TB6612FNG dual driver</li>
+        <li><strong>Motors:</strong> two, left and right (differential drive)</li>
+        <li><strong>Display:</strong> SSD1306 OLED, 128×64, I2C</li>
+        <li><strong>Controls:</strong> 3 push buttons</li>
+        <li><strong>Switch:</strong> hardware switch on the driver standby (STBY) pin</li>
+        <li><strong>Libraries:</strong> U8g2, Wire, EEPROM</li>
+      </ul>
+    </section>
+
+    <section class="project-section" id="how-it-works">
+      <div class="project-section__heading">
+        <span class="project-section__number">03</span>
+        <div><span class="project-section__eyebrow">PRINCIPLE</span><h2>How it works</h2></div>
+      </div>
+      <article class="project-step">
+        <div class="project-step__heading"><span>01</span><h3>Sense</h3></div>
+        <p>The sensors under the front of the robot measure reflected light to tell the line apart from the background. This robot follows a (black or white) line.</p>
+        
+      </article>
+      <article class="project-step">
+        <div class="project-step__heading"><span>02</span><h3>Decide</h3></div>
+        <p>The controller compares the sensor readings to find where the line is, using a PID controller that runs every 5 ms. Each active sensor has a weight from -3500 to +3500, and their average gives the line position.</p>
+        
+      </article>
+      <article class="project-step">
+        <div class="project-step__heading"><span>03</span><h3>Act</h3></div>
+        <p>The motor driver changes the speed of the left and right motors. A difference in speed turns the robot back toward the line. If the line is lost, the robot rotates toward the side where it last saw it, and stops after 500 ms if it finds nothing. When 6 or more sensors are active, it treats this as an intersection and drives straight.</p>
+        
+      </article>
+    </section>
+
+    <section class="project-section" id="schematic">
+      <div class="project-section__heading">
+        <span class="project-section__number">04</span>
+        <div><span class="project-section__eyebrow">ELECTRONICS</span><h2>Schematic and wiring</h2></div>
+      </div>
+      <p>The main connections to the Arduino Nano are:</p>
+      <ul class="project-materials">
+        <li><strong>Sensors (right to left):</strong> D2 to D9</li>
+        <li><strong>Motor A (left):</strong> PWMA D10, AI1 D13, AI2 D12</li>
+        <li><strong>Motor B (right):</strong> PWMB D11, BI1 A0, BI2 A1</li>
+        <li><strong>Driver STBY:</strong> 5V through a switch</li>
+        <li><strong>Buttons:</strong> left A3, middle A6, right A7</li>
+        <li><strong>OLED (I2C):</strong> SDA A4, SCL A5</li>
+      </ul>
+      <figure class="project-figure project-figure--wide">
+          <img src="assets/images/circuit.jpg" alt="Electrical schematic" loading="lazy"> 
+          <!--<div class="media-slot"><i class="ri-image-add-line" aria-hidden="true"></i><span>assets/images/schematic.png</span></div>-->
+          <figcaption>Electrical schematic</figcaption>
+        </figure>
+    </section>
+
+    <section class="project-section" id="build">
+      <div class="project-section__heading">
+        <span class="project-section__number">05</span>
+        <div><span class="project-section__eyebrow">DEVELOPMENT</span><h2>Build steps</h2></div>
+      </div>
+      <article class="project-step">
+        <div class="project-step__heading"><span>01</span><h3>Mechanical assembly</h3></div>
+        <p>The two drive motors and the row of 8 sensors are mounted on the robot so that steering comes from the speed difference between the left and right sides.</p>
+        <div class="project-media-grid">
+        <figure class="project-figure">
+          <!-- Replace the media-slot div with: <img src="assets/images/chassis.jpg" alt="Chassis and motors" loading="lazy"> -->
+          <div class="media-slot"><i class="ri-image-add-line" aria-hidden="true"></i><span>assets/images/chassis.jpg</span></div>
+          <figcaption>Chassis and motors</figcaption>
+        </figure>
+        <figure class="project-figure">
+          <!-- Replace the media-slot div with: <img src="assets/images/assembly.jpg" alt="Assembly" loading="lazy"> -->
+          <div class="media-slot"><i class="ri-image-add-line" aria-hidden="true"></i><span>assets/images/assembly.jpg</span></div>
+          <figcaption>Assembly</figcaption>
+        </figure>
+        </div>
+      </article>
+      <article class="project-step">
+        <div class="project-step__heading"><span>02</span><h3>Electronics and wiring</h3></div>
+        <p>The sensors connect to digital pins, the TB6612FNG drives both motors with PWM speed control, and the OLED communicates over I2C.</p>
+        <div class="project-media-grid">
+        <figure class="project-figure">
+          <!-- Replace the media-slot div with: <img src="assets/images/wiring.jpg" alt="Wiring" loading="lazy"> -->
+          <div class="media-slot"><i class="ri-image-add-line" aria-hidden="true"></i><span>assets/images/wiring.jpg</span></div>
+          <figcaption>Wiring</figcaption>
+        </figure>
+        <figure class="project-figure">
+          <!-- Replace the media-slot div with: <img src="assets/images/sensors.jpg" alt="Sensor array" loading="lazy"> -->
+          <div class="media-slot"><i class="ri-image-add-line" aria-hidden="true"></i><span>assets/images/sensors.jpg</span></div>
+          <figcaption>Sensor array</figcaption>
+        </figure>
+        </div>
+      </article>
+      <article class="project-step">
+        <div class="project-step__heading"><span>03</span><h3>Programming and tuning</h3></div>
+        <p>The program is written in Arduino C++. Holding the middle button for one second starts or stops the robot, and the left or right button stops it while running. PID and speed settings are loaded from EEPROM. Starting values are Kp = 0.08, Ki = 0, Kd = 0.25 and a base PWM of 120.</p>
+        <pre class="project-code"><code>error = linePosition;
+
+float P = Kp * error;
+
+integral += error * (PID_INTERVAL_US / 1000000.0f);
+integral = constrain(integral, -integralLimit, integralLimit);
+float I = Ki * integral;
+
+derivative = (error - previousError) / (PID_INTERVAL_US / 1000000.0f);
+float D = Kd * derivative;
+
+pidOutput = P + I + D;
+previousError = error;
+
+setMotors(baseSpeed - (int16_t)pidOutput,
+          baseSpeed + (int16_t)pidOutput);</code></pre>
+      </article>
+    </section>
+
+    <section class="project-section" id="results">
+      <div class="project-section__heading">
+        <span class="project-section__number">06</span>
+        <div><span class="project-section__eyebrow">RESULTS</span><h2>Demo</h2></div>
+      </div>
+      <figure class="project-figure project-figure--wide">
+          <video controls playsinline><source src="assets/videos/demo.mp4" type="video/mp4"></video>
+          <!--<div class="media-slot"><i class="ri-video-line" aria-hidden="true"></i><span>assets/videos/demo.mp4</span></div> -->
+          <figcaption>The robot following the track</figcaption>
+        </figure>
+      <h3><i class="ri-rocket-line" aria-hidden="true"></i> Possible improvements</h3>
+      <p>Refresh the screen less often while running so the control loop is not delayed, add sensor calibration, and tune the PID values for higher speeds.</p>
+    </section>
+
+    <div class="project-end-card">
+      <i class="ri-robot-2-line" aria-hidden="true"></i>
+      <div><h2>Robotics project</h2><p>Line Follower Robot, Mohammed JOUADER</p></div>
+      <a class="button button__small" href="../index.html" aria-label="Back to portfolio"><i class="ri-arrow-left-line" aria-hidden="true"></i></a>
+    </div>
+  </main>
+
+  <footer class="project-footer container"><span>&#169; Made by Mohammed JOUADER</span></footer>
+
+  <script>
+    const themeButton = document.getElementById('theme-button');
+    const themeIcon = themeButton.querySelector('i');
+    const setTheme = dark => {
+      document.body.classList.toggle('dark-theme', dark);
+      themeIcon.className = dark ? 'ri-sun-line' : 'ri-moon-line';
+    };
+    try { setTheme(localStorage.getItem('selected-theme') === 'dark'); } catch (e) {}
+    themeButton.addEventListener('click', () => {
+      const dark = !document.body.classList.contains('dark-theme');
+      setTheme(dark);
+      try {
+        localStorage.setItem('selected-theme', dark ? 'dark' : 'light');
+        localStorage.setItem('selected-icon', dark ? 'ri-moon-line' : 'ri-sun-line');
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
